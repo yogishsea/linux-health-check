@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ShellCheck on all shell scripts
+        run: shellcheck $(git ls-files '*.sh')
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests (fixtures)
+        run: bash tests/run-tests.sh
+      - name: Smoke test on the real runner
+        run: |
+          set +e
+          bin/health-check.sh --json | python3 -m json.tool
+          rc=${PIPESTATUS[0]}
+          echo "exit code: $rc"
+          [ "$rc" -le 2 ]   # 0/1/2 are valid results; 3 would mean a usage error
+
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for secrets and internal details
+        run: bash tools/scan-sensitive.sh

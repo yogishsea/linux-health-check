@@ -1,0 +1,12 @@
+# Run health-check.sh every 15 minutes and log the result to the journal.
+# Install:  sudo cp examples/health-check.{service,timer} /etc/systemd/system/
+#           sudo systemctl daemon-reload && sudo systemctl enable --now health-check.timer
+# View:     journalctl -u health-check.service
+[Unit]
+Description=Linux server health check
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/health-check.sh --quiet
+# Exit 1/2 (WARNING/CRITICAL) are results, not service failures:
+SuccessExitStatus=1 2

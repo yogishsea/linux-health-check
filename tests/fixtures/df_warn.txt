@@ -1,0 +1,5 @@
+Filesystem     1024-blocks     Used Available Capacity Mounted on
+/dev/sda2         41152736 12345678  26700000      85% /
+/dev/sda1           508000   200000    308000      40% /boot
+/dev/sdb1        103081248 20000000  77822496      21% /data/my files
+/dev/loop0           65536    65536         0     100% /snap/core/123

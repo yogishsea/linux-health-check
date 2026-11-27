@@ -1,0 +1,30 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs and runtime files
+*.log
+*.pid
+*.tmp
+
+# Secrets - never commit
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.keytab
+id_rsa*
+credentials*
+
+# Real (non-example) configuration
+*.conf
+!examples/*.conf
+
+# Python
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,4 @@
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+/dev/sda2      2621440 100000 2521440    4% /
+/dev/sda1       128016    400  127616    1% /boot
+xfs_vol              0      0       0     - /data/my files
